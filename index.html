@@ -978,6 +978,89 @@ figure.highlight td.code pre {
 
 			<div class="main-content">
 				<div class="home-content-container">
+    
+    
+    <section class="home-library">
+        <div class="home-library-head">
+            <h2>书架</h2>
+            <a href="/library">全部 <i class="fa-regular fa-chevron-right"></i></a>
+        </div>
+        <div class="home-shelves">
+        
+            <a class="home-shelf" href="/categories/%E6%8A%80%E6%9C%AF/">
+                <span class="home-shelf-name">技术</span>
+                <span class="home-shelf-count">5 篇</span>
+            </a>
+        
+            <a class="home-shelf" href="/categories/%E6%95%B0%E7%A0%81/">
+                <span class="home-shelf-name">数码</span>
+                <span class="home-shelf-count">1 篇</span>
+            </a>
+        
+            <a class="home-shelf" href="/categories/%E5%AD%A6%E4%B9%A0/">
+                <span class="home-shelf-name">学习</span>
+                <span class="home-shelf-count">1 篇</span>
+            </a>
+        
+            <a class="home-shelf" href="/categories/%E9%98%85%E8%AF%BB/">
+                <span class="home-shelf-name">阅读</span>
+                <span class="home-shelf-count">1 篇</span>
+            </a>
+        
+            <a class="home-shelf" href="/categories/%E7%94%9F%E6%B4%BB/">
+                <span class="home-shelf-name">生活</span>
+                <span class="home-shelf-count">5 篇</span>
+            </a>
+        
+        </div>
+        
+        <div class="home-library-head">
+            <h2>手记</h2>
+            <a href="/notes">全部 <i class="fa-regular fa-chevron-right"></i></a>
+        </div>
+        <ul class="home-notes">
+        
+            <li>
+                <time>10-19</time>
+                <a href="/2026/10/19/%E7%8E%AF%E5%A2%83%E7%9A%84%E5%BD%B1%E5%93%8D/">环境的影响</a>
+            </li>
+        
+            <li>
+                <time>10-10</time>
+                <a href="/2026/10/10/%E9%80%82%E5%BA%94%E5%8A%9B/">适应力</a>
+            </li>
+        
+            <li>
+                <time>10-08</time>
+                <a href="/2026/10/08/%E4%BA%BA%E7%94%9F%E5%B0%B1%E6%98%AF%E4%B8%8D%E6%96%AD%E5%9C%A8%E7%AD%89%E5%BE%85/">人生就是不断在等待......</a>
+            </li>
+        
+        </ul>
+        
+    </section>
+    <style>
+    .home-library { margin: 0 1.75rem 2rem; padding: 1.2rem 1.4rem; border: 1px solid var(--border-color); border-radius: var(--redefine-border-radius-large); background: var(--third-background-color-transparent); }
+    .home-library-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: .7rem; }
+    .home-library-head h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+    .home-library-head a { font-size: .8rem; color: var(--third-text-color); text-decoration: none; }
+    .home-library-head a:hover { color: var(--primary-color); }
+    .home-shelves { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6rem; margin-bottom: 1.2rem; }
+    .home-shelf { display: flex; flex-direction: column; gap: .15rem; padding: .55rem .8rem; border: 1px solid var(--border-color); border-radius: var(--redefine-border-radius-medium); text-decoration: none; color: var(--default-text-color); transition: all .2s ease; }
+    .home-shelf:hover { border-color: var(--primary-color); transform: translateY(-1px); }
+    .home-shelf-name { font-size: .95rem; font-weight: 600; }
+    .home-shelf-count { font-size: .76rem; color: var(--third-text-color); }
+    .home-notes { list-style: none; margin: 0; padding: 0; }
+    .home-notes li { display: flex; gap: .6rem; align-items: baseline; padding: .35rem 0; border-bottom: 1px dashed var(--border-color); font-size: .9rem; }
+    .home-notes li:last-child { border-bottom: none; }
+    .home-notes time { color: var(--third-text-color); font-size: .78rem; flex: none; }
+    .home-notes a { color: var(--default-text-color); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .home-notes a:hover { color: var(--primary-color); }
+    @media screen and (max-width: 640px) {
+      .home-library { margin: 0 1rem 1.5rem; padding: 1rem; }
+      .home-shelves { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: .5rem; }
+    }
+    </style>
+    
     <ul class="home-article-list">
         
             <li class="home-article-item">
@@ -1904,6 +1987,7 @@ figure.highlight td.code pre {
 </div>
   
     </div>
+
 </div>
 
 			</div>

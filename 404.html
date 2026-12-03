@@ -737,11 +737,58 @@ figure.highlight td.code pre {
 				<div class="nf-container">
     <div class="nf-text">
         <h1>404<br>Page Not Found</h1>
+        <p class="nf-desc">这本书不在书架上，可能是链接过期或拼写有误。</p>
     </div>
     <div class="nf-button">
         <a href="/" class="button large center"><i class="fa-regular fa-house"></i> 回到首页</a>
+        <a href="/library" class="button large center"><i class="fa-regular fa-books"></i> 去书架</a>
+        <a href="/notes" class="button large center"><i class="fa-regular fa-note-sticky"></i> 看手记</a>
     </div>
+    
+    
+    <div class="nf-recent">
+        <div class="nf-recent-title">最近入库</div>
+        <ul>
+        
+            <li>
+                <a href="/2026/10/19/%E7%8E%AF%E5%A2%83%E7%9A%84%E5%BD%B1%E5%93%8D/">环境的影响</a>
+                <time>2026-10-19</time>
+            </li>
+        
+            <li>
+                <a href="/2026/10/11/%E6%8C%96%E5%B8%81%E6%95%99%E7%A8%8B/">挖矿入门实战笔记：从原理到部署，一次讲清楚</a>
+                <time>2026-10-11</time>
+            </li>
+        
+            <li>
+                <a href="/2026/10/10/%E9%80%82%E5%BA%94%E5%8A%9B/">适应力</a>
+                <time>2026-10-10</time>
+            </li>
+        
+            <li>
+                <a href="/2026/10/08/%E4%BA%BA%E7%94%9F%E5%B0%B1%E6%98%AF%E4%B8%8D%E6%96%AD%E5%9C%A8%E7%AD%89%E5%BE%85/">人生就是不断在等待......</a>
+                <time>2026-10-08</time>
+            </li>
+        
+            <li>
+                <a href="/2026/09/24/%E7%A7%91%E5%B9%BB%E8%A6%81%E5%B4%9B%E8%B5%B7%E4%BA%86%E4%B9%88%EF%BC%9F/">科幻要崛起了么？</a>
+                <time>2026-09-24</time>
+            </li>
+        
+        </ul>
+    </div>
+    
 </div>
+<style>
+.nf-desc { margin: .8rem 0 0; color: var(--third-text-color); font-size: .95rem; }
+.nf-recent { margin-top: 2.2rem; max-width: 520px; width: 100%; text-align: left; }
+.nf-recent-title { font-size: .82rem; color: var(--third-text-color); letter-spacing: .04em; margin-bottom: .4rem; }
+.nf-recent ul { list-style: none; margin: 0; padding: 0; }
+.nf-recent li { display: flex; align-items: baseline; gap: .6rem; padding: .38rem 0; border-bottom: 1px dashed var(--border-color); font-size: .9rem; }
+.nf-recent a { color: var(--default-text-color); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-recent a:hover { color: var(--primary-color); }
+.nf-recent time { margin-left: auto; flex: none; font-size: .76rem; color: var(--third-text-color); }
+</style>
 
 			</div>
 
