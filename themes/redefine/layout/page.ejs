@@ -7,7 +7,8 @@
 	<% if (theme.global_bg && theme.global_bg.enable) { %>
 	<!-- 全局背景（放在 main-content-body 外，避免 CSS transform 影响 fixed 定位） -->
 	<div class="global-body-bg" aria-hidden="true">
-		<img src="<%- url_for(theme.global_bg.image) %>" alt="" style="filter: blur(<%= theme.global_bg.blur || 4 %>px); transform: scale(1.1)">
+		<%# 背景图若已预先模糊，这里就不再叠加运行时 filter，省掉一张全屏图层每帧的滤镜开销 %>
+		<img src="<%- url_for(theme.global_bg.image) %>" alt=""<% if (theme.global_bg.blur > 0) { %> style="filter: blur(<%= theme.global_bg.blur %>px); transform: scale(1.1)"<% } %>>
 		<div class="global-body-bg-overlay" style="opacity: <%= theme.global_bg.opacity || 0.8 %>"></div>
 	</div>
 	<% } %>

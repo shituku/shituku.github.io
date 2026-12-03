@@ -39,8 +39,8 @@ colors:
 # The overlay uses var(--background-color) which adapts to light/dark mode automatically
 global_bg:
   enable: true # 是否启用全局背景图片
-  image: /images/居家.webp # 背景图片路径（放在 source/images/ 目录下）
-  blur: 4 # 模糊程度（px），推荐 2-8
+  image: /images/居家-blur.webp # 已预模糊的背景图（运行时不再做 blur，滚动更顺）
+  blur: 0 # 模糊程度（px），0 表示使用预模糊图
   opacity: 0.55 # 遮罩不透明度（0-1），越大图片越淡，越小图片越明显
 # GLOBAL BACKGROUND <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
@@ -213,7 +213,8 @@ navbar:  # Auto hide navbar                                          # 自动隐
     format: html
     limit: 10
     # Preload search data when the page loads                        # 页面加载时预加载搜索数据
-    preload: true
+    # 关闭：首次打开才拉 search.json，首屏更轻
+    preload: false
 # NAVIGATION BAR <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 # HOME PAGE ARTICLE SETTINGS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start

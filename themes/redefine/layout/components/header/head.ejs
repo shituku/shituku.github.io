@@ -136,10 +136,12 @@
         </script>
     <% } %>
     <!--- Icon Part-->
-    <link rel="icon" type="image/png" href="<%= url_for(theme.defaults.favicon) %>" sizes="192x192">
-    <link rel="apple-touch-icon" sizes="180x180" href="<%= url_for(theme.defaults.favicon) %>">
+    <%# 站点图标：由 source/images/favicon-*.png + source/favicon.ico 提供，类型必须与实际格式一致 %>
+    <link rel="icon" type="image/png" sizes="32x32" href="<%= url_for('/images/favicon-32.png') %>">
+    <link rel="icon" type="image/png" sizes="192x192" href="<%= url_for('/images/favicon-192.png') %>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<%= url_for('/images/apple-touch-icon.png') %>">
+    <link rel="manifest" href="<%= url_for('/site.webmanifest') %>">
     <meta name="theme-color" content="<%= theme.colors.primary %>">
-    <%- favicon_tag(theme.defaults.favicon) %>
     <!--- Page Info-->
     <%
     let title = page.title;
@@ -166,6 +168,8 @@
         <% } %>
     </title>
 
+    <%# 预加载标题字体，减少首页大标题的字体切换闪烁 %>
+    <link rel="preload" as="font" type="font/woff2" href="<%= url_for('/fonts/Chillax/Chillax-Variable.woff2') %>" crossorigin>
     <%- renderCSS('fonts/Chillax/chillax.css') %>
 
     <!--- Inject Part-->

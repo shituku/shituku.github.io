@@ -32,7 +32,12 @@
     <%- renderJS('libs/minimasonry.min.js', { swupReload: true }) %>
 <% } %>
 
-<%- renderJS('libs/moment-with-locales.min.js', { swupReload: true }) %>
+<%# moment 只被「说说 / essays」页用到，其它页面不再加载 366KB %>
+<% const _pageData = getPageData(page);
+   const _needMoment = _pageData && _pageData.partial === 'pages/shuoshuo/essays'; %>
+<% if (_needMoment) { %>
+<%- renderJS('libs/moment-with-locales.min.js') %>
+<% } %>
 <% if (theme.articles.pangu_js) { %>
     <%- renderJS('libs/pangu.min.js') %>
 <% } %>

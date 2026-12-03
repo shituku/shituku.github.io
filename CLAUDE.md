@@ -80,6 +80,14 @@ source/
 - front-matter 写 `series: <名字>` 即可让同系列文章在正文下方自动生成目录（`pages/post/article-series.ejs`）。
 - 写作与标签规则见根目录 `WRITING.md`；模板在 `scaffolds/`（note / book / monthly）。
 
+## 性能约定（改动前先看）
+
+- **站点图标**：`source/favicon.ico` + `source/images/favicon-{32,192,512}.png` + `apple-touch-icon.png` + `source/site.webmanifest`，`head.ejs` 里显式声明，`type` 必须和真实格式一致（不要给 .svg 写 `type="image/png"`）。
+- **背景图**：`居家-blur.webp` 是预先模糊好的，`global_bg.blur` 固定为 0；不要在运行时再给全屏 fixed 图加 `filter: blur()`，滚动会掉帧。换图时用 `ffmpeg -vf gblur=sigma=10` 重新烘焙。
+- **moment.js** 只被 `/essays`（说说）页使用，其它页不加载；新增页面若用到 moment，记得在 `scripts.ejs` 的 `_needMoment` 判断里补上。
+- 正文图片的 `width/height` 由 `scripts/img-enhance.js` 读取本地文件头自动补，`data-src`（lazyload）优先。
+- 相册照片统一 webp，长边 2000，单张 < 500KB。
+
 ## Critical: Swup.js and Inline Scripts
 
 **The theme uses Swup.js for SPA navigation.** The `<main id="swup">` container's content is replaced via `innerHTML` on every page navigation. This has a crucial consequence:

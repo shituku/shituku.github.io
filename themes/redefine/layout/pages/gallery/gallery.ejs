@@ -47,7 +47,7 @@
     <div class="photos-grid gallery-photo-wall" id="albumGrid">
       <% photos.forEach(function(photo, index) { %>
       <figure class="photo-item gallery-photo-card" style="--photo-delay:<%= Math.min(index * 18, 180) %>ms">
-        <img src="<%= photo.image %>" alt="<%= photo.title || photo.album || 'gallery photo' %>" loading="<%= index < 4 ? 'eager' : 'lazy' %>" decoding="async">
+        <img src="<%= photo.image %>" alt="<%= photo.title || photo.album || 'gallery photo' %>" loading="<%= index < 2 ? 'eager' : 'lazy' %>" decoding="async">
         <figcaption class="photo-overlay">
           <% if (photo.title) { %><strong><%= photo.title %></strong><% } %>
           <% if (photo.desc) { %><span><%= photo.desc %></span><% } %>
