@@ -1,12 +1,16 @@
 ---
 title: Macmini4
+series: Mac mini 折腾记
 date: 2025-12-21 10:36:57
-tags:
-- 电子设备
-- MacOS
 categories:
-- 爱好
+- 数码
+- Mac 与设备
+tags:
+- Mac
+- 数码
+- 折腾
 ---
+
 ## Welcome Mac ！
 在拼多多V3会员下成功以2999RMB拿下这个小玩具，太小巧了，往桌面一放就是一个小摆件。
 但是我现在手上是没有显示屏只能用笔记本来替代，为了解决这个问题我就开启mac的第一次折腾：

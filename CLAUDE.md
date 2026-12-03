@@ -67,9 +67,18 @@ themes/redefine/
 source/
   _data/gallery.yml            # Gallery album data (see below)
   _posts/                      # Blog posts (.md)
+  library/index.md             # 书架页 (type: library) — 按一级分类聚合
+  notes/index.md               # 手记页 (type: notes) — 收集 `手记` 标签的短文
   gallery/index.md             # Gallery page (type: gallery)
   uploads/gallery/             # Gallery photos
 ```
+
+## 内容结构（图书馆式）
+
+- 一级分类固定 5 个书架：技术 / 数码 / 学习 / 阅读 / 生活；二级为分区。**不要新增一级分类**，`/library` 会多出一块。
+- 短文（< 300 字）放 `生活/手记` 并打 `手记` 标签，自动出现在 `/notes`。
+- front-matter 写 `series: <名字>` 即可让同系列文章在正文下方自动生成目录（`pages/post/article-series.ejs`）。
+- 写作与标签规则见根目录 `WRITING.md`；模板在 `scaffolds/`（note / book / monthly）。
 
 ## Critical: Swup.js and Inline Scripts
 

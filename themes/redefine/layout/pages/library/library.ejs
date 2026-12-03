@@ -1,0 +1,137 @@
+<%
+  // 书架页：按「一级分类 = 书架 / 二级分类 = 分区」聚合
+  // 所有数据在构建时算好，Swup 切换无需再执行脚本
+  // 注意：Hexo 的 site.* / cat.posts 是 Warehouse Query，必须先 toArray() 才能按下标取值
+  const allCats = site.categories.toArray();
+  const allPosts = site.posts.toArray();
+  const SHELF_ORDER = ['技术', '数码', '学习', '阅读', '生活'];
+  const topCats = allCats
+    .filter(c => !c.parent)
+    .sort((a, b) => {
+      const ia = SHELF_ORDER.indexOf(String(a.name));
+      const ib = SHELF_ORDER.indexOf(String(b.name));
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+      return String(a.name).localeCompare(String(b.name), 'zh-CN');
+    });
+  const childOf = (top) => allCats
+    .filter(c => c.parent && String(c.parent) === String(top._id))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh-CN'));
+  const shelfPosts = (cat) => cat.posts.toArray().sort((a, b) => b.date - a.date);
+  // 与 hexo-wordcount 口径一致：中日韩字符按字计，拉丁按词计
+  const countWords = (html) => {
+    const text = strip_html(String(html || ''));
+    const cjk = (text.match(/[\u4E00-\u9FFF\u3400-\u4DBF]/g) || []).length;
+    const latin = (text.replace(/[\u4E00-\u9FFF\u3400-\u4DBF]/g, ' ').match(/[A-Za-z0-9_]+/g) || []).length;
+    return cjk + latin;
+  };
+  const fmtWords = (n) => (n >= 10000 ? (n / 10000).toFixed(1) + ' 万' : String(n));
+  const totalWords = allPosts.reduce((sum, p) => sum + countWords(p.content), 0);
+  const shelfStats = topCats.map(top => {
+    const cats = childOf(top);
+    const posts = cats.length
+      ? cats.reduce((arr, c) => arr.concat(c.posts.toArray()), [])
+      : top.posts.toArray();
+    const words = posts.reduce((s, p) => s + countWords(p.content), 0);
+    return { top, cats, posts, words };
+  });
+  const randomPaths = allPosts.sort((a, b) => b.date - a.date).map(p => url_for(p.path));
+%>
+
+<h1 class="page-title-header">书架</h1>
+
+<div class="library-intro">
+  <p>这里按「书架 → 分区」摆放文章，长文归到技术、数码、学习、阅读，短记收进<a href="/notes">手记</a>。</p>
+  <p class="library-stats">
+    <%= shelfStats.length %> 个书架 · <%= topCats.reduce((n, c) => n + childOf(c).length, 0) %> 个分区 ·
+    <%= allPosts.length %> 篇 · 约 <%= fmtWords(totalWords) %> 字
+    <button type="button" class="library-random" onclick="var a=<%- JSON.stringify(randomPaths) %>;if(a.length)location.href=a[Math.floor(Math.random()*a.length)]">
+      <i class="fa-regular fa-shuffle"></i> 随便翻一本
+    </button>
+  </p>
+</div>
+
+<div class="library-shelves">
+<% shelfStats.forEach(function (shelf) { %>
+  <section class="library-shelf">
+    <div class="library-shelf-head">
+      <h2><%= shelf.top.name %></h2>
+      <span class="library-shelf-meta"><%= shelf.posts.length %> 篇 · <%= fmtWords(shelf.words) %> 字</span>
+    </div>
+    <div class="library-cards">
+    <% (shelf.cats.length ? shelf.cats : [shelf.top]).forEach(function (cat) { %>
+      <% const posts = shelfPosts(cat); %>
+      <a class="library-card" href="<%- url_for(cat.path) %>">
+        <div class="library-card-title"><%= cat.name %></div>
+        <div class="library-card-meta"><%= posts.length %> 篇<%= shelf.cats.length ? '' : ' · 全部' %></div>
+        <div class="library-card-latest">
+          <% if (posts.length) { %>
+            <span class="library-card-date"><%= date(posts[0].date, 'YYYY-MM-DD') %></span>
+            <span class="library-card-post"><%= posts[0].title %></span>
+          <% } else { %>
+            <span class="library-card-post muted">还是空的</span>
+          <% } %>
+        </div>
+      </a>
+    <% }); %>
+    </div>
+  </section>
+<% }); %>
+</div>
+
+<% if (allPosts.length) { %>
+<section class="library-recent">
+  <h2>最近入库</h2>
+  <ul class="library-recent-list">
+  <% allPosts.sort((a, b) => b.date - a.date).slice(0, 8).forEach(function (post) { %>
+    <li>
+      <span class="library-recent-date"><%= date(post.date, 'YYYY-MM-DD') %></span>
+      <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+      <% if (post.categories && post.categories.length) { %>
+        <span class="library-recent-cat"><%= post.categories.first().name %></span>
+      <% } %>
+    </li>
+  <% }); %>
+  </ul>
+</section>
+<% } %>
+
+<style>
+.library-intro { margin: 0 0 2rem; color: var(--second-text-color); }
+.library-intro p { margin: 0 0 .6rem; }
+.library-stats { font-size: .9rem; color: var(--third-text-color); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.library-random {
+  font: inherit; font-size: .85rem; color: var(--default-text-color); cursor: pointer;
+  border: 1px solid var(--border-color); border-radius: 999px; padding: .18rem .7rem;
+  background: var(--third-background-color-transparent); transition: all .2s ease;
+}
+.library-random:hover { color: var(--primary-color); border-color: var(--primary-color); }
+.library-shelf { margin-bottom: 2.4rem; }
+.library-shelf-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: .4rem; margin-bottom: 1rem; }
+.library-shelf-head h2 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.library-shelf-meta { font-size: .82rem; color: var(--third-text-color); }
+.library-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: .85rem; }
+.library-card {
+  display: block; min-width: 0; padding: 1rem 1.1rem; border-radius: var(--redefine-border-radius-medium);
+  border: 1px solid var(--border-color); background: var(--third-background-color-transparent);
+  color: var(--default-text-color); text-decoration: none; transition: all .2s ease;
+}
+.library-card:hover { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: var(--redefine-box-shadow-flat); }
+.library-card-title { font-size: 1.02rem; font-weight: 600; margin-bottom: .3rem; }
+.library-card-meta { font-size: .8rem; color: var(--third-text-color); margin-bottom: .55rem; }
+.library-card-latest { min-width: 0; font-size: .82rem; color: var(--second-text-color); display: flex; gap: .4rem; align-items: baseline; }
+.library-card-date { color: var(--third-text-color); flex: none; }
+.library-card-post { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.library-card-post.muted { color: var(--third-text-color); }
+.library-recent h2 { font-size: 1.15rem; font-weight: 600; margin: 2.2rem 0 1rem; }
+.library-recent-list { list-style: none; padding: 0; margin: 0; }
+.library-recent-list li { display: flex; gap: .7rem; align-items: baseline; padding: .45rem 0; border-bottom: 1px dashed var(--border-color); font-size: .92rem; }
+.library-recent-date { color: var(--third-text-color); font-size: .82rem; flex: none; }
+.library-recent-list a { color: var(--default-text-color); text-decoration: none; }
+.library-recent-list a:hover { color: var(--primary-color); }
+.library-recent-cat { margin-left: auto; font-size: .76rem; color: var(--third-text-color); flex: none; }
+@media screen and (max-width: 768px) {
+  .library-cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; }
+  .library-card { padding: .8rem .85rem; }
+  .library-recent-cat { display: none; }
+}
+</style>

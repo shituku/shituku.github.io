@@ -1,0 +1,39 @@
+<%
+  // 系列导航：front-matter 里写 series: 每周一问，即可自动串起同系列文章
+  const seriesName = page.series;
+  const seriesPosts = seriesName
+    ? site.posts.filter(p => p.series === seriesName && p.published !== false).sort('date').toArray()
+    : [];
+  const currentIndex = seriesPosts.findIndex(p => p._id === page._id);
+%>
+<% if (seriesPosts.length > 1) { %>
+<section class="series-box">
+  <div class="series-head">
+    <span class="series-name"><i class="fa-regular fa-layer-group"></i> <%= seriesName %></span>
+    <span class="series-progress"><%= currentIndex + 1 %> / <%= seriesPosts.length %></span>
+  </div>
+  <ol class="series-list">
+    <% seriesPosts.forEach(function (p, i) { %>
+    <li class="<%= p._id === page._id ? 'active' : '' %>">
+      <% if (p._id === page._id) { %>
+        <span><%= p.title %></span>
+      <% } else { %>
+        <a href="<%- url_for(p.path) %>"><%= p.title %></a>
+      <% } %>
+      <time><%= date(p.date, 'YYYY-MM-DD') %></time>
+    </li>
+    <% }); %>
+  </ol>
+</section>
+<style>
+.series-box { margin: 2rem 0; padding: 1rem 1.2rem; border: 1px solid var(--border-color); border-left: 3px solid var(--primary-color); border-radius: var(--redefine-border-radius-medium); background: var(--third-background-color-transparent); }
+.series-head { display: flex; justify-content: space-between; align-items: center; font-size: .92rem; font-weight: 600; color: var(--second-text-color); margin-bottom: .6rem; }
+.series-progress { font-size: .8rem; color: var(--third-text-color); font-weight: 400; }
+.series-list { margin: 0; padding-left: 1.2rem; font-size: .9rem; }
+.series-list li { padding: .22rem 0; color: var(--second-text-color); }
+.series-list li.active { color: var(--primary-color); font-weight: 600; }
+.series-list li a { color: var(--default-text-color); text-decoration: none; }
+.series-list li a:hover { color: var(--primary-color); }
+.series-list time { margin-left: .5rem; font-size: .76rem; color: var(--third-text-color); }
+</style>
+<% } %>

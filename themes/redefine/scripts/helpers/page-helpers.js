@@ -82,6 +82,18 @@ const pageData = {
 		partial: "pages/gallery/gallery",
 		layout: "raw",
 	},
+	library: {
+		titles: ["library", "bookshelf", "书架"],
+		types: ["library", "bookshelf"],
+		partial: "pages/library/library",
+		layout: "default",
+	},
+	notes: {
+		titles: ["notes", "手记"],
+		types: ["notes", "note"],
+		partial: "pages/notes/notes",
+		layout: "default",
+	},
 	bookmarks: {
 		titles: [],
 		types: ["bookmarks", "bookmark", "tools"],

@@ -1,7 +1,13 @@
 ---
 title: 利用栈溢出获取 Shell：从零开始的 PWN 之旅
 date: 2025-04-20 00:06:47
+categories:
+- 技术
+- 开发与逆向
 tags:
+- CTF
+- PWN
+- 安全
 ---
 
 # 引言

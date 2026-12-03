@@ -180,15 +180,18 @@ navbar:  # Auto hide navbar                                          # 自动隐
     Home:
       path: /
       icon: fa-regular fa-house # can be empty                       # 图标（可选）
+    书架:
+      path: /library
+      icon: fa-regular fa-books
+    手记:
+      path: /notes
+      icon: fa-regular fa-note-sticky
     Gallery:
       path: /gallery
       icon: fa-regular fa-images # can be empty
-    # Archives:
-    #   path: /archives
-    #   icon: fa-regular fa-archive # can be empty
-    # Status:
-    #   path: https://status.ohevan.com/
-    #   icon: fa-regular fa-chart-bar
+    Archives:
+      path: /archives
+      icon: fa-regular fa-archive # can be empty
     About:
       icon: fa-regular fa-user
       submenus:
@@ -223,15 +226,21 @@ home:  # Sidebar settings                                            # 侧边栏
     announcement: 但行好事，莫问前程 # Announcement text                                # 公告文本
     show_on_mobile: true # Whether to show sidebar navigation on mobile sheet menu  # 移动端是否显示侧边栏导航
     links:
-      Archives: 
-        path: /archives 
-        icon: fa-regular fa-archive # can be empty
-      Tags: 
-        path: /tags 
-        icon: fa-regular fa-tags # can be empty
-      Categories: 
-        path: /categories 
-        icon: fa-regular fa-folder # can be empty
+      书架:
+        path: /library
+        icon: fa-regular fa-books
+      手记:
+        path: /notes
+        icon: fa-regular fa-note-sticky
+      归档:
+        path: /archives
+        icon: fa-regular fa-archive
+      标签:
+        path: /tags
+        icon: fa-regular fa-tags
+      分类:
+        path: /categories
+        icon: fa-regular fa-folder
        # you can add more                                    # 可添加更多链接
   article_date_format: auto # auto, relative, YYYY-MM-DD, YYYY-MM-DD HH:mm:ss etc.  # 文章日期格式
   excerpt_length: 200 # Max length of article excerpt                # 文章摘要最大长度

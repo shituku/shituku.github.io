@@ -1,0 +1,67 @@
+<%
+  // 手记页：收集打了「手记」标签的短文，按时间倒序排列
+  const noteTag = site.tags.findOne({ name: '手记' });
+  const notes = (noteTag ? noteTag.posts : site.posts.filter(p => (p.tags || []).some(t => t.name === '手记')))
+    .sort('-date')
+    .toArray();
+%>
+
+<h1 class="page-title-header">手记</h1>
+
+<div class="notes-intro">
+  <p>不成篇的想法、一句话的记录、突然想到的事，都放在这里。</p>
+  <p class="notes-count"><%= notes.length %> 则 · 按时间倒序</p>
+</div>
+
+<div class="notes-list">
+<% if (!notes.length) { %>
+  <p class="notes-empty">还没有手记。写一篇时打上 <code>手记</code> 标签即可自动出现在这里。</p>
+<% } %>
+<% notes.forEach(function (note) { %>
+  <article class="note-card">
+    <div class="note-date">
+      <span class="note-day"><%= date(note.date, 'DD') %></span>
+      <span class="note-ym"><%= date(note.date, 'YYYY.MM') %></span>
+    </div>
+    <div class="note-body">
+      <h2 class="note-title"><a href="<%- url_for(note.path) %>"><%= note.title %></a></h2>
+      <div class="note-excerpt"><%- truncate(strip_html(note.content || ''), { length: 220 }) %></div>
+      <div class="note-meta">
+        <span><%= wordcount(note.content || '') %> 字</span>
+        <% if (note.tags && note.tags.length) { %>
+          <% note.tags.forEach(function (t) { %><a class="note-tag" href="<%- url_for(t.path) %>">#<%= t.name %></a><% }); %>
+        <% } %>
+      </div>
+    </div>
+  </article>
+<% }); %>
+</div>
+
+<style>
+.notes-intro { margin-bottom: 2rem; color: var(--second-text-color); }
+.notes-intro p { margin: 0 0 .4rem; }
+.notes-count { font-size: .85rem; color: var(--third-text-color); }
+.notes-list { display: flex; flex-direction: column; gap: 1rem; }
+.note-card {
+  display: flex; gap: 1.2rem; padding: 1.1rem 1.3rem; border-radius: var(--redefine-border-radius-medium);
+  border: 1px solid var(--border-color); background: var(--third-background-color-transparent);
+  transition: all .2s ease;
+}
+.note-card:hover { border-color: var(--primary-color); box-shadow: var(--redefine-box-shadow-flat); }
+.note-date { flex: none; width: 3.6rem; text-align: center; color: var(--third-text-color); padding-top: .1rem; }
+.note-day { display: block; font-size: 1.5rem; font-weight: 600; line-height: 1.1; color: var(--second-text-color); }
+.note-ym { display: block; font-size: .72rem; letter-spacing: .02em; }
+.note-title { margin: 0 0 .45rem; font-size: 1.05rem; font-weight: 600; }
+.note-title a { color: var(--default-text-color); text-decoration: none; }
+.note-title a:hover { color: var(--primary-color); }
+.note-excerpt { font-size: .9rem; color: var(--second-text-color); line-height: 1.7; }
+.note-meta { margin-top: .6rem; font-size: .78rem; color: var(--third-text-color); display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.note-tag { color: var(--third-text-color); text-decoration: none; }
+.note-tag:hover { color: var(--primary-color); }
+.notes-empty { color: var(--third-text-color); }
+@media screen and (max-width: 600px) {
+  .note-card { padding: .9rem; gap: .8rem; }
+  .note-date { width: 2.8rem; }
+  .note-day { font-size: 1.2rem; }
+}
+</style>

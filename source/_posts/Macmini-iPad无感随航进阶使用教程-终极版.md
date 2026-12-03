@@ -1,10 +1,15 @@
 ---
 title: Macmini+iPad无感随航进阶使用教程(终极版)
+series: Mac mini 折腾记
 date: 2025-12-22 02:48:31
-tags:
+categories:
+- 技术
 - 教程
-- Macmini
-- 随航
+tags:
+- Mac
+- 数码
+- 折腾
+- 教程
 ---
 
 ### 随航 iPad：Mac mini + iPad 移动工作流
