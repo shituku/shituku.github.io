@@ -1,8 +1,40 @@
 <div class="nf-container">
     <div class="nf-text">
         <h1>404<br>Page Not Found</h1>
+        <p class="nf-desc">这本书不在书架上，可能是链接过期或拼写有误。</p>
     </div>
     <div class="nf-button">
         <a href="/" class="button large center"><i class="fa-regular fa-house"></i> <%= __("go-back-home") %></a>
+        <a href="/library" class="button large center"><i class="fa-regular fa-books"></i> 去书架</a>
+        <a href="/notes" class="button large center"><i class="fa-regular fa-note-sticky"></i> 看手记</a>
     </div>
+    <%
+      const recent = site.posts.toArray()
+        .filter(p => p.published !== false)
+        .sort((a, b) => b.date - a.date)
+        .slice(0, 5);
+    %>
+    <% if (recent.length) { %>
+    <div class="nf-recent">
+        <div class="nf-recent-title">最近入库</div>
+        <ul>
+        <% recent.forEach(function (p) { %>
+            <li>
+                <a href="<%- url_for(p.path) %>"><%= p.title %></a>
+                <time><%= date(p.date, 'YYYY-MM-DD') %></time>
+            </li>
+        <% }); %>
+        </ul>
+    </div>
+    <% } %>
 </div>
+<style>
+.nf-desc { margin: .8rem 0 0; color: var(--third-text-color); font-size: .95rem; }
+.nf-recent { margin-top: 2.2rem; max-width: 520px; width: 100%; text-align: left; }
+.nf-recent-title { font-size: .82rem; color: var(--third-text-color); letter-spacing: .04em; margin-bottom: .4rem; }
+.nf-recent ul { list-style: none; margin: 0; padding: 0; }
+.nf-recent li { display: flex; align-items: baseline; gap: .6rem; padding: .38rem 0; border-bottom: 1px dashed var(--border-color); font-size: .9rem; }
+.nf-recent a { color: var(--default-text-color); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-recent a:hover { color: var(--primary-color); }
+.nf-recent time { margin-left: auto; flex: none; font-size: .76rem; color: var(--third-text-color); }
+</style>
