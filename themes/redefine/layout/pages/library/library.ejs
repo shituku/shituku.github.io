@@ -34,7 +34,6 @@
     const words = posts.reduce((s, p) => s + countWords(p.content), 0);
     return { top, cats, posts, words };
   });
-  const randomPaths = allPosts.sort((a, b) => b.date - a.date).map(p => url_for(p.path));
 %>
 
 <h1 class="page-title-header">书架</h1>
@@ -44,9 +43,6 @@
   <p class="library-stats">
     <%= shelfStats.length %> 个书架 · <%= topCats.reduce((n, c) => n + childOf(c).length, 0) %> 个分区 ·
     <%= allPosts.length %> 篇 · 约 <%= fmtWords(totalWords) %> 字
-    <button type="button" class="library-random" onclick="var a=<%- JSON.stringify(randomPaths) %>;if(a.length)location.href=a[Math.floor(Math.random()*a.length)]">
-      <i class="fa-regular fa-shuffle"></i> 随便翻一本
-    </button>
   </p>
 </div>
 
@@ -99,12 +95,6 @@
 .library-intro { margin: 0 0 2rem; color: var(--second-text-color); }
 .library-intro p { margin: 0 0 .6rem; }
 .library-stats { font-size: .9rem; color: var(--third-text-color); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
-.library-random {
-  font: inherit; font-size: .85rem; color: var(--default-text-color); cursor: pointer;
-  border: 1px solid var(--border-color); border-radius: 999px; padding: .18rem .7rem;
-  background: var(--third-background-color-transparent); transition: all .2s ease;
-}
-.library-random:hover { color: var(--primary-color); border-color: var(--primary-color); }
 .library-shelf { margin-bottom: 2.4rem; }
 .library-shelf-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: .4rem; margin-bottom: 1rem; }
 .library-shelf-head h2 { margin: 0; font-size: 1.25rem; font-weight: 600; }
