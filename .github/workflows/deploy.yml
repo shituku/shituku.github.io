@@ -3,6 +3,12 @@ name: Deploy Hexo Blog
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+
+# 同一时间只跑一个发布，避免两次 push 争抢 gh-pages
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
@@ -14,8 +20,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - run: npm ci
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
       - run: npx hexo generate
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

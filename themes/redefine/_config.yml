@@ -9,8 +9,8 @@
 # BASIC INFORMATION >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start  # 基本信息开始
 # Docs: https://redefine-docs.ohevan.com/basic/info                # 文档: 基本信息
 info:  # Site title                                              # 站点标题
-  title: tsuki no shizuku  # Site subtitle                        # 站点副标题
-  # subtitle: 
+  title: Roryn blog  # Site subtitle                        # 站点副标题
+  subtitle: 个人技术博客  # Site subtitle                        # 站点副标题
   # Author name                                                   # 作者名
   author: The Roryn  # Site URL                                   # 站点网址
   # url: https://redefine.ohevan.com
@@ -39,7 +39,7 @@ colors:
 # The overlay uses var(--background-color) which adapts to light/dark mode automatically
 global_bg:
   enable: true # 是否启用全局背景图片
-  image: /images/居家.png # 背景图片路径（放在 source/images/ 目录下）
+  image: /images/居家.webp # 背景图片路径（放在 source/images/ 目录下）
   blur: 4 # 模糊程度（px），推荐 2-8
   opacity: 0.55 # 遮罩不透明度（0-1），越大图片越淡，越小图片越明显
 # GLOBAL BACKGROUND <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
@@ -106,7 +106,7 @@ home_banner:  # Whether to enable home banner                       # 是否启�
   style: fixed # static or fixed
   image: 
     light: /images/wallhaven-wqery6-light.webp # light mode          # 亮色模式图片
-    dark: /images/居家.png # dark mode            # 暗色模式图片
+    dark: /images/居家.webp # dark mode            # 暗色模式图片
   title: Roryn's blog # Home banner title                        # 横幅标题
   subtitle:
     text:

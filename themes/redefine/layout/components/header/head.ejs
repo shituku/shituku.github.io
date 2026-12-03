@@ -1,7 +1,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="<%= page.keywords || config.keywords || 'Hexo Theme Redefine' %>">
+    <%
+      // 每页关键词：优先 front-matter，其次文章标签，最后站点关键词
+      // 注意：Hexo 里的 page.tags 是 Warehouse Query，不是原生数组
+      const tagList = page.tags && page.tags.length
+        ? (typeof page.tags.toArray === 'function' ? page.tags.toArray() : Array.prototype.slice.call(page.tags))
+        : [];
+      const tagKeywords = tagList.map(t => (t && t.name) || t).filter(Boolean);
+      const keywordsContent = page.keywords || (tagKeywords.length ? tagKeywords.join(',') : '') || config.keywords || 'Hexo Theme Redefine';
+    %>
+    <meta name="keywords" content="<%- keywordsContent %>">
     <%
       const openGraphConfig = theme.global?.open_graph;
       const openGraphEnabled = openGraphConfig === true || openGraphConfig?.enable === true;
@@ -74,9 +83,11 @@
         })();
     </script>
     
-    <!-- preconnect -->
+    <!-- preconnect：字体全部本地托管，不再向 Google Fonts 发起连接（国内不可达，会拖慢首屏） -->
+    <% if (theme.global.fonts.english.enable && /fonts\.googleapis\.com|fonts\.gstatic\.com/.test(theme.global.fonts.english.url || '')) { %>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <% } %>
 
     <% if (theme.cdn.enable) { %>
         <% const provider = theme.cdn.provider; %>
@@ -102,7 +113,7 @@
     <% if (openGraphEnabled) { %>
         <% 
         let ogImage = page.og_image || openGraphConfig?.image;
-        let ogDescription = page.og_description || openGraphConfig?.description || page.description || config.description;
+        let ogDescription = page.og_description || page.description || openGraphConfig?.description || config.description;
         let author = page.author || config.author || 'Redefine Team';
         %>
         <%- open_graph({
@@ -216,5 +227,55 @@
     <% } %>
     <% if (theme.fontawesome.sharp_solid == true) { %>
         <%- renderCSS('fontawesome/sharp-solid.min.css') %>
+    <% } %>
+
+    <!--- Structured data (JSON-LD) -->
+    <%
+      const siteUrl = String(config.url || '').replace(/\/+$/, '');
+      const ldAuthor = theme.info.author || config.author || 'Redefine Theme';
+      const ldImage = siteUrl + url_for(page.og_image || theme.global.open_graph.image);
+      let ldData = null;
+
+      if (is_post() && page.title) {
+        const postUrl = siteUrl + url_for(page.path);
+        const published = page.date ? page.date.toISOString() : undefined;
+        const modified = page.updated ? page.updated.toISOString() : published;
+        ldData = {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: page.title,
+          description: page.description || config.description || '',
+          datePublished: published,
+          dateModified: modified,
+          author: { '@type': 'Person', name: ldAuthor },
+          publisher: { '@type': 'Person', name: ldAuthor },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+          url: postUrl,
+          image: ldImage
+        };
+      } else if (is_page() && page.title) {
+        ldData = {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: page.title,
+          description: page.description || config.description || '',
+          url: siteUrl + url_for(page.path),
+          inLanguage: config.language || 'zh-CN',
+          isPartOf: { '@type': 'WebSite', name: theme.info.title || config.title, url: siteUrl + '/' }
+        };
+      } else if (is_home() && !page.prev) {
+        ldData = {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: theme.info.title || config.title,
+          url: siteUrl + '/',
+          description: config.description || '',
+          inLanguage: config.language || 'zh-CN',
+          author: { '@type': 'Person', name: ldAuthor }
+        };
+      }
+    %>
+    <% if (ldData) { %>
+    <script type="application/ld+json"><%- JSON.stringify(ldData).replace(/</g, '\\u003c') %></script>
     <% } %>
 </head>

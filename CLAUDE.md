@@ -4,22 +4,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Hexo 7.3.0 static blog. Theme: redefine v2 (`EvanNotFound/hexo-theme-redefine`). Deploys to GitHub Pages: `shituku/shituku.github.io` (`git@github.com:shituku/shituku.github.io.git`, branch `main`).
+Hexo 7.3.0 static blog. Theme: redefine v2 (`EvanNotFound/hexo-theme-redefine`, vendored at `themes/redefine`). Deploys to GitHub Pages: `shituku/shituku.github.io` (`git@github.com:shituku/shituku.github.io.git`).
 
-**This directory is not a git repo** — only Hexo's `.deploy_git/` internal directory handles git for `hexo deploy`.
+**This directory IS a git repo** (`main` branch). Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and force-publishes `gh-pages`. `hexo deploy` is intentionally disabled — do not re-add it, or two pipelines will fight over `gh-pages`.
 
 ## Commands
 
 ```bash
-npx hexo server          # dev server http://localhost:4000
+npx hexo server          # dev server http://127.0.0.1:4000 (loopback only)
 npx hexo generate        # build to public/
 npx hexo clean           # wipe public/ + cache
-npx hexo deploy          # push to GitHub Pages
 npx hexo new post "..."  # new post
 npx hexo new page "..."  # new page
 ```
 
-Full publish: `npx hexo clean && npx hexo generate && npx hexo deploy`
+Publish: `git push origin main` (or the hexo-admin “Deploy” button, which runs `./admin-deploy.sh`).
+
+## 仓库约定
+
+- `.gitignore` 里的临时文件规则**必须锚定根目录**（`/居家.png` 而不是 `居家.png`），否则会连带忽略 `themes/` 下的同名资源，导致线上 404。
+- 站点脚本放 `scripts/`：`post-meta.js`（自动生成文章 description）、`img-enhance.js`（正文图片原生懒加载）。
+- 静态资源入库前先压缩：图片长边 ≤2000px、优先 webp；不要提交 `.map`、多格式字体（只留 woff2）。
+- `public/` 只由构建产生，不入库；`db.json` 是本地缓存，不入库。
+
 
 ## Key Config
 
@@ -27,9 +34,10 @@ Full publish: `npx hexo clean && npx hexo generate && npx hexo deploy`
 - **Author**: `Rory` (site config) / `The Roryn` (theme config)
 - **Language**: `zh-CN` — must match theme language filename exactly (`themes/redefine/languages/zh-CN.yml`)
 - **Theme primary color**: `#A31F34`; default mode: light
-- **Background image**: `居家.png` (global bg), blur=4, overlay opacity=0.55; content cards at 75% opacity
-- **Home banner**: light=`wallhaven-wqery6-light.webp`, dark=`居家.png`
-- **Posts per page**: 10; permalink: `/year/month/day/title/`
+- **Background image**: `居家.webp` (global bg), blur=4, overlay opacity=0.55; content cards at 75% opacity
+- **Home banner**: light=`wallhaven-wqery6-light.webp`, dark=`居家.webp`
+- **updated_option**: `date`（不能用 `mtime`，CI 检出时间会把所有文章“更新于”改成构建时间）
+- **Posts per page**: 10; permalink: `/year/month/day/title/`, `pretty_urls.trailing_index: false`
 
 ## Architecture
 
@@ -92,7 +100,7 @@ Custom page at `/gallery`. Album cards grid with click-to-view photos.
 - **Data**: `source/_data/gallery.yml` — array of albums with `name`, `desc`, `cover`, `photos[image, title, desc]`
 - **Template**: `themes/redefine/layout/pages/gallery/gallery.ejs`
 - **Architecture**: All album photo HTML is pre-rendered server-side in hidden `display:none` sections. Clicking an album card calls `window.showGalleryAlbum(index)` (defined in `inject.head`), which simply toggles `display` — no JSON parsing, no dynamic innerHTML at runtime. This avoids the Swup inline-script problem entirely.
-- **Background**: Gallery page now uses the global background image (`居家.png`) — the dedicated gallery background was removed in favor of the unified global background.
+- **Background**: Gallery page uses the shared global background image (`居家.webp`).
 - **Global functions** (in `inject.head`): `window.showGalleryAlbum(n)`, `window.hideGalleryAlbum()`
 
 ## Recent Theme Modifications
