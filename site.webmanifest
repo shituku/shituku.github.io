@@ -1,0 +1,15 @@
+{
+  "name": "Roryn blog",
+  "short_name": "Roryn",
+  "description": "Roryn 的个人记录站：技术笔记、读书笔记与生活手记。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#202124",
+  "theme_color": "#A31F34",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/images/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
