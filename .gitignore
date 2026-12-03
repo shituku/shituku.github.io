@@ -8,10 +8,13 @@ public/
 _multiconfig.yml
 
 # 零散临时文件（不入库）
-tmp_article.html
-居家.png
-优化日志.md
-站点图标.jpg
-.codex-hexo-server.err.log
-.codex-hexo-server.out.log
-.hexo-server.log
+# 注意：这里只能锚定仓库根目录，否则 themes/ 下同名图片会被一起忽略
+/tmp_article.html
+/居家.png
+/优化日志.md
+/站点图标.jpg
+/.codex-hexo-server.err.log
+/.codex-hexo-server.out.log
+/.hexo-server.log
+# 主题目录中未使用的同名图片（根目录那份是原始素材）
+/themes/redefine/source/images/站点图标.jpg
